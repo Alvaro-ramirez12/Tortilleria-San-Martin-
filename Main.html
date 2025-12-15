@@ -1,0 +1,71 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+    Calculadora Rápida - Tortillería
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  
+  <div class="main-container ion-padding">
+    
+    <ion-card class="price-card">
+      <ion-card-header>
+        <ion-card-title>Precio por Kilo</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="price-display">${{ formatearMoneda(precioPorKilo) }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-item lines="none" class="input-kilos">
+      <ion-label position="stacked">Kilos a Vender</ion-label>
+      <ion-input 
+        type="number" 
+        placeholder="Ej: 1.5, 2, 0.75"
+        min="0"
+        step="0.1"
+        [(ngModel)]="kilosAVender"
+        inputmode="decimal"
+        class="kilos-input"
+      ></ion-input>
+    </ion-item>
+    
+    <ion-grid class="ion-padding-vertical">
+      <ion-row>
+        <ion-col size="4">
+          <ion-button expand="block" fill="outline" (click)="incrementarKilos(-1)">-1 Kg</ion-button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-button expand="block" fill="outline" (click)="incrementarKilos(-0.5)">-0.5 Kg</ion-button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-button expand="block" fill="outline" (click)="kilosAVender = 0">Limpiar</ion-button>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="4">
+          <ion-button expand="block" color="success" (click)="incrementarKilos(0.5)">+0.5 Kg</ion-button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-button expand="block" color="success" (click)="incrementarKilos(1)">+1 Kg</ion-button>
+        </ion-col>
+        <ion-col size="4">
+            <ion-button expand="block" color="success" (click)="incrementarKilos(2)">+2 Kg</ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <ion-card color="secondary" class="total-card">
+      <ion-card-header>
+        <ion-card-title>TOTAL A PAGAR</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="total-amount">${{ formatearMoneda(totalAPagar) }}</p>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+  
+</ion-content>

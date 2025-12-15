@@ -1,0 +1,59 @@
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-around;
+}
+
+.input-kilos {
+    --padding-start: 0;
+    --padding-end: 0;
+    text-align: center;
+    border-bottom: 2px solid var(--ion-color-medium);
+}
+
+.kilos-input {
+    font-size: 3em; 
+    font-weight: bold;
+    color: var(--ion-color-dark);
+    --padding-start: 10px;
+    --padding-end: 10px;
+    &::-webkit-inner-spin-button, 
+    &::-webkit-outer-spin-button { 
+        -webkit-appearance: none; 
+        margin: 0; 
+    }
+}
+
+.total-card {
+    margin-top: 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.total-amount {
+    font-size: 4.5em; 
+    font-weight: 900;
+    margin: 0;
+    color: var(--ion-color-light); 
+}
+
+.price-card {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.price-display {
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--ion-color-primary);
+}
+
+ion-button[fill="outline"] {
+    font-size: 0.9em;
+}
+
+ion-button[color="success"] {
+    font-weight: bold;
+}
